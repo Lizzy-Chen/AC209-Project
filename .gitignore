@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Data (raw file is ~300 MB; the notebook downloads it from Hugging Face)
+data/*
+!data/.gitkeep
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
