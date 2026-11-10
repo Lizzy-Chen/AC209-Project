@@ -21,6 +21,7 @@ Template:
 - **Notebook 5.5 (unusual values):** added the decision to keep all values (no outliers inconsistent with the rest of the distribution; the IQR rule does not apply to 8 features dominated by one value).
 - **Notebook 5.5.1 (new):** added a check for hidden missing values. Paired features (f0/f6, f2/f8, f4/f10, f5/f7) take their dominant value for exactly the same users; the dominant value is strongly associated with lower conversion and a smaller ATE, so it is kept and encoded with indicators for linear models. Noted a slight treatment-control imbalance among non-default users.
 - **Notebook 5.7 (feature scale):** added the decision to standardize inside a `Pipeline` for logistic regression and kNN only.
+- **docs/:** created a folder for non-code documents; moved `Original_Proposal.pdf` and `Milestone.md` into it. The revised proposal and slides will go here.
 
 ## 2026-11-09 — Shu Chen
 

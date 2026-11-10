@@ -37,8 +37,9 @@ and requires roughly 4 GB of RAM.
 ├── E2_MS2_data_wrangling.ipynb   # MS2: download, validation, cleaning, sampling
 ├── requirements.txt              # pinned Python dependencies
 ├── CHANGELOG.md                  # log of changes; add an entry for every change
-├── Original_Proposal.pdf         # initial project proposal
-├── Milestone.md                  # MS2 instructions
+├── docs/                         # proposals, milestone instructions, slides
+│   ├── Original_Proposal.pdf     # initial project proposal
+│   └── Milestone.md              # MS2 instructions
 └── data/                         # git-ignored; created by the notebook
     ├── criteo-research-uplift-v2.1.csv.gz        # raw data
     ├── criteo_uplift_sample20_seed109.parquet    # cleaned modeling sample
