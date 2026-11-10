@@ -21,6 +21,8 @@ Template:
 - **Notebook 5.5 (unusual values):** added the decision to keep all values (no outliers inconsistent with the rest of the distribution; the IQR rule does not apply to 8 features dominated by one value).
 - **Notebook 5.5.1 (new):** added a check for hidden missing values. Paired features (f0/f6, f2/f8, f4/f10, f5/f7) take their dominant value for exactly the same users; the dominant value is strongly associated with lower conversion and a smaller ATE, so it is kept and encoded with indicators for linear models. Noted a slight treatment-control imbalance among non-default users.
 - **Notebook 5.7 (feature scale):** added the decision to standardize inside a `Pipeline` for logistic regression and kNN only.
+- **Notebook 5.10 and 6 (sampling):** changed from a uniform 20% sample to all control users + a stratified 20% of treatment users (4.47M rows, 4,063 vs 813 control conversions). Control conversions are the bottleneck for the propensity model and uplift evaluation. Added a `sample_weight` column (1 control, 5 treatment) for pooled statistics; within-group rates and the ATE match the full data. Output file renamed to `criteo_uplift_ctrl100_treat20_seed109.parquet`; `SAMPLE_FRAC` replaced by `TREAT_FRAC` in Setup.
+- **Notebook (all text):** rewrote all markdown cells to be concise and consistent, each check followed by its result or decision; added result cells for Sections 3, 4, 5.1–5.3, 5.6, 5.8 and 5.9, which previously had no stated conclusion; added a Canvas group number placeholder to the header.
 - **docs/:** created a folder for non-code documents; moved `Original_Proposal.pdf` and `Milestone.md` into it. The revised proposal and slides will go here.
 
 ## 2026-11-09 — Shu Chen

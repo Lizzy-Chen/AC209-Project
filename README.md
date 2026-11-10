@@ -42,7 +42,7 @@ and requires roughly 4 GB of RAM.
 │   └── Milestone.md              # MS2 instructions
 └── data/                         # git-ignored; created by the notebook
     ├── criteo-research-uplift-v2.1.csv.gz        # raw data
-    ├── criteo_uplift_sample20_seed109.parquet    # cleaned modeling sample
+    ├── criteo_uplift_ctrl100_treat20_seed109.parquet  # cleaned modeling sample
     └── figures/                                  # figures used in the slides
 ```
 
