@@ -1,0 +1,36 @@
+# Changelog
+
+Record every change to the notebook, data pipeline or project files here, newest first.
+Include the date, your name, what changed, and why. Keep entries short; details belong in the notebook.
+
+Template:
+
+```
+## YYYY-MM-DD — Name
+- **File / section:** what changed. Why.
+```
+
+---
+
+## 2026-11-10 — Lizzy
+
+- **Environment:** added `.venv` (Python 3.11, git-ignored) and `requirements.txt` with pinned versions, so all members run the same package versions.
+- **README.md:** added project summary, data source, setup instructions and repository structure.
+- **CHANGELOG.md:** added this file.
+- **Notebook 5.4 (duplicates):** added the decision to keep duplicate rows. Checked on the full data that they are distinct users with identical features; dropping them would remove mostly treatment non-converters and inflate the ATE by about 36%.
+- **Notebook 5.5 (unusual values):** added the decision to keep all values (no outliers inconsistent with the rest of the distribution; the IQR rule does not apply to 8 features dominated by one value).
+- **Notebook 5.5.1 (new):** added a check for hidden missing values. Paired features (f0/f6, f2/f8, f4/f10, f5/f7) take their dominant value for exactly the same users; the dominant value is strongly associated with lower conversion and a smaller ATE, so it is kept and encoded with indicators for linear models. Noted a slight treatment-control imbalance among non-default users.
+- **Notebook 5.7 (feature scale):** added the decision to standardize inside a `Pipeline` for logistic regression and kNN only.
+
+## 2026-11-09 — Shu Chen
+
+Created the initial MS2 data wrangling notebook (`E2_MS2_data_wrangling.ipynb`):
+
+- **Setup (1):** Colab / local data paths, fixed seed (109), plotting style.
+- **Getting the data (2):** download of v2.1 from Criteo's Hugging Face account (the original Azure link is dead); chose v2.1 over v1 because of the leak described in Criteo's erratum; reported file size (311 MB compressed, 3.25 GB uncompressed).
+- **Loading (3):** memory-efficient dtypes (727 MB in pandas); verified row count, visit rate, conversion rate and treatment ratio against Criteo's official figures.
+- **Understanding the data (4):** row definition, column dictionary, data types, summary statistics.
+- **Cleaning checks (5.1–5.7):** missing values, binary values, logical consistency (no exposed control users, no conversion without visit), duplicates, feature profiles and histograms, class imbalance with ATE and 95% CIs, feature scales.
+- **Leakage (5.8):** excluded `exposure` and `visit` as predictors, with evidence of selection bias in `exposure`.
+- **Randomization check (5.9):** standardized mean differences and a treatment-prediction classifier (ROC-AUC 0.508).
+- **Sampling (5.10) and output (6):** 20% sample stratified by treatment × visit × conversion; saved as Parquet; figures saved to `data/figures/`.
