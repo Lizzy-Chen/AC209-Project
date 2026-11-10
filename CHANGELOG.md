@@ -18,7 +18,7 @@ Template:
 - **Notebook 5.4 (duplicates):** added a code cell that reproduces every number quoted in the decision (distinct vectors, largest group, mixed groups, conversions among duplicates, keep-vs-drop ATE). The figures were stated but not computed in the notebook.
 - **Notebook 5.6:** added why accuracy is uninformative, calibration as a metric, and no SMOTE.
 - **Notebook 5.8:** added that treated-but-unexposed users convert below control, which is direct evidence that exposure is selected.
-- **Notebook 5.9 / 5.9.1 (new):** reworded the conclusion (AUC 0.508 is statistically above 0.5 and matches the lower control share among high converters) and added a post-stratified ATE check. The result cell has a placeholder to fill in after running.
+- **Notebook 5.9 / 5.9.1 (new):** reworded the conclusion (AUC 0.508 is statistically above 0.5 and matches the lower control share among high converters) and added a post-stratified ATE check.
 - **Notebook 6:** added a shared 70/30 train/test `split` column, stratified by treatment × conversion, so every member evaluates on the same users. Cleaned table is now 18 columns.
 - **Notebook 6.1 (new):** one-table summary of all cleaning decisions (reusable as a slide).
 - **Notebook 7:** added test-set definition, how incremental conversions are computed with the 53% treatment share, and how tied scores are handled.
