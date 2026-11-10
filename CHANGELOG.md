@@ -23,6 +23,7 @@ Template:
 - **Notebook 5.7 (feature scale):** added the decision to standardize inside a `Pipeline` for logistic regression and kNN only.
 - **Notebook 5.10 and 6 (sampling):** changed from a uniform 20% sample to all control users + a stratified 20% of treatment users (4.47M rows, 4,063 vs 813 control conversions). Control conversions are the bottleneck for the propensity model and uplift evaluation. Added a `sample_weight` column (1 control, 5 treatment) for pooled statistics; within-group rates and the ATE match the full data. Output file renamed to `criteo_uplift_ctrl100_treat20_seed109.parquet`; `SAMPLE_FRAC` replaced by `TREAT_FRAC` in Setup.
 - **Notebook (all text):** rewrote all markdown cells to be concise and consistent, each check followed by its result or decision; added result cells for Sections 3, 4, 5.1–5.3, 5.6, 5.8 and 5.9, which previously had no stated conclusion; added a Canvas group number placeholder to the header.
+- **Notebook 7 (new):** added the revised project question, split into three measurable parts (propensity–uplift alignment, budget-constrained targeting comparison, four-segment description), with definitions and what changed from the original proposal.
 - **docs/:** created a folder for non-code documents; moved `Original_Proposal.pdf` and `Milestone.md` into it. The revised proposal and slides will go here.
 
 ## 2026-11-09 — Shu Chen
