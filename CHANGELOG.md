@@ -12,6 +12,10 @@ Template:
 
 ---
 
+## 2026-11-28 — Shu
+
+- **E2_MS3_eda_baseline.ipynb (new, Stage 0):** first complete MS3 notebook, for group review. EDA (feature types, rare levels, control rate by feature, effect of ads by subgroup, TF check of control share within strata, correlations), baseline T-learner with two logistic regressions (mixed one-hot / target encoding, default flags), results on a fixed 80/20 fit/validation split of the train rows (Q1–Q3 with bootstrap CIs, sensitivity to `C`), and the modeling pipeline. Reads the MS2 parquet from `data/`; test rows are not used.
+
 ## 2026-11-10 — Hermosa
 
 - **Setup (1):** moved the `ate()` helper here so it can be used in 5.4. Removed leftover size comments in Section 2.
