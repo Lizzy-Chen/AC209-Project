@@ -12,3 +12,6 @@ __pycache__/
 .venv/
 venv/
 .env
+
+# Slide sources (the live deck is in Google Slides; commit a PDF export instead)
+*.pptx

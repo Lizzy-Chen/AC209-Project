@@ -12,6 +12,11 @@ Template:
 
 ---
 
+## 2026-12-03 — Lizzy
+
+- **E2_MS3_eda_baseline.ipynb, 3.1:** added a check against Table 2 of Diemert et al. (2021, arXiv:2111.10106). Our split into 4 continuous and 8 categorical features matches the paper exactly. Responds to the TF comment on feature types.
+- **E2_MS3_eda_baseline.ipynb, 3.2:** noted that f4 has 260 levels in the full data but 182 in our training rows. One-hot encoding is kept because only 22 levels remain after pooling, and the encoding is chosen from training rows only.
+
 ## 2026-11-28 — Shu
 
 - **E2_MS3_eda_baseline.ipynb (new, Stage 0):** first complete MS3 notebook, for group review. EDA (feature types, rare levels, control rate by feature, effect of ads by subgroup, TF check of control share within strata, correlations), baseline T-learner with two logistic regressions (mixed one-hot / target encoding, default flags), results on a fixed 80/20 fit/validation split of the train rows (Q1–Q3 with bootstrap CIs, sensitivity to `C`), and the modeling pipeline. Reads the MS2 parquet from `data/`; test rows are not used.
