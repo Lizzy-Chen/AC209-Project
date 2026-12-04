@@ -12,6 +12,13 @@ Template:
 
 ---
 
+## 2026-12-04 — Lizzy
+
+- **E2_MS3_eda_baseline.ipynb, 3.3:** stated that the section uses control users only and how the value groups are built. Added a table showing that the default is the minimum of all four continuous features (not only f2 and f10) and converts 5–280× less than Q1. Added conversion by level size, which shows that smaller categorical levels convert more in every feature. Supports the default flags, pooling and the planned level-frequency feature.
+- **E2_MS3_eda_baseline.ipynb, 5.1:** added a check that refits both models without the default flags. Validation log-loss rises by 6–8%, which confirms the flags are needed. `make_model` gained a `flags` argument for this check only.
+- **E2_MS3_eda_baseline.ipynb, 3.5:** control-share gaps are now weighted by `sample_weight`. They were computed on the sample, where the control share is 47% instead of 15% because only 20% of treated users are kept, which roughly doubled the gaps (largest 5.7 → 2.7 pp, within small strata 4.2 → 2.0 pp). The z-tests and the conclusion are unchanged. The figure now says percentage points, labels columns "at default / not default" with each group's control share, and drops the |z| > 3 stars (z stays in the summary table), because with millions of users even tiny gaps are significant. The likely reason now cites Diemert et al. (2021, Section 3): the tests had different treatment ratios and were subsampled to one ratio for v2, but their check used 300 samples, so small remaining differences are only visible at our scale.
+- **E2_MS3_eda_baseline.ipynb, 3.7 and 4.3:** updated the wording of the default-value and rare-level findings to match.
+
 ## 2026-12-04 — Hermosa
 
 - **E2_MS3_eda_baseline.ipynb, 5.3:** Q2 conclusion reworded from "does not produce more" to "no detectable difference", with the minimum detectable difference (~15% at a 10% budget, 569 control conversions in validation). Added a note that the bootstrap holds rankings fixed, so it omits model uncertainty.
