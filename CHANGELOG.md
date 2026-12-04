@@ -12,6 +12,14 @@ Template:
 
 ---
 
+## 2026-12-04 — Hermosa
+
+- **E2_MS3_eda_baseline.ipynb, 5.3:** Q2 conclusion reworded from "does not produce more" to "no detectable difference", with the minimum detectable difference (~15% at a 10% budget, 569 control conversions in validation). Added a note that the bootstrap holds rankings fixed, so it omits model uncertainty.
+- **5.3 (new cells):** bootstrap 95% CIs for AUUC and for the uplift − propensity difference (−3.8, CI −12.8 to 2.8). The AUUC gap was previously reported without an interval.
+- **4.4:** noted that the treatment model's C = 10 is the edge of the grid and why a wider grid would not matter (log-loss flat).
+- **5.6 and 6:** Q2 summary row updated to match; added 5-fold cross-fitting on all train rows to the final evaluation plan for narrower CIs.
+- **Cleanup:** removed the "Stage 0 draft" line from the header, the unused `pc_str`, and TF first-name references.
+
 ## 2026-12-03 — Lizzy
 
 - **E2_MS3_eda_baseline.ipynb, 3.1:** added a check against Table 2 of Diemert et al. (2021, arXiv:2111.10106). Our split into 4 continuous and 8 categorical features matches the paper exactly. Responds to the TF comment on feature types.
