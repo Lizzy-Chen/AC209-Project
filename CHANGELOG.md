@@ -12,6 +12,16 @@ Template:
 
 ---
 
+## 2026-12-05 — Lizzy
+
+- **E2_MS3_eda_baseline.ipynb, Section 5 order:** results now follow the question order: 5.3 Q1, 5.4 Q2, 5.5 stability of the uplift ranking (the `C` sensitivity, previously inside 5.3, now its own subsection), 5.6 Q3, 5.7 summary. Q1 comes first because it explains the Q2 result. The ranking helpers moved to the start of 5.3. Cross-references and the contents list updated.
+- **TF references:** replaced "TF comment / suggestion" with "Milestone 2 feedback" throughout the notebook and the slide deck (no instructor names).
+- **Notebook wording:** "pp" written out as "percentage points" in text, table columns and axis labels; question headings capitalized ("Q1: Are …").
+- **README.md:** updated for MS3/MS4: group and main finding, committed modeling sample, kernel setup, MS3 notebook run time, repository structure (MS3 notebook, `reference/`, `figures_ms3/`), contributing rules for notebooks, milestone table.
+- **docs/MS3 Presentation — Group 27.pptx:** slide 5 balance row updated to the weighted result (2 points, not 4.2 pp); "strata" → "groups" on slides 5 and 16; slide 5, 6 and 9 speaker notes updated; slide 2 agenda wording fixed (Milestone 2 feedback, conversion without ads, "no detectable difference"); figure cards on slides 11, 12 and 14 now line up with the right-hand column.
+- **Wording:** "strata" replaced by "groups" (by number of defaults) to match the slides; 3.5 intro and result rewritten in those terms, with the effect on the plan shortened to point to Section 6. Shorter 3.2 (f4 note), 3.3 (default finding split into trend / exception / solution), 3.4 and 4.4 bullets. Fixed 59% vs. 60% and "key finding for Q1 and Q2". Removed a repeated bullet in 3.1 and a minor tie note in Q3; 4.1 reasons merged into three bullets. 3.5 intro and result shortened (about 400 → 280 words).
+- **3.5 code:** removed the unused z-score grid left after the significance stars were dropped. No numbers changed.
+
 ## 2026-12-04 — Lizzy
 
 - **E2_MS3_eda_baseline.ipynb, 3.3:** stated that the section uses control users only and how the value groups are built. Added a table showing that the default is the minimum of all four continuous features (not only f2 and f10) and converts 5–280× less than Q1. Added conversion by level size, which shows that smaller categorical levels convert more in every feature. Supports the default flags, pooling and the planned level-frequency feature.
