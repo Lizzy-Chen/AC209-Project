@@ -11,6 +11,9 @@ Template:
 ```
 
 ---
+## 2026-12-05 — Shu
+- **E2_MS3_eda_baseline.ipynb, 5.7:** added where the baseline does well, where it does poorly, and what changes next (MS3 Results requirement). 5.2: clarified that the comparison uses the same validation users.
+
 
 ## 2026-12-05 — Lizzy
 
