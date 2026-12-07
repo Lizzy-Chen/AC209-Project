@@ -37,7 +37,7 @@ The modeling sample used from MS3 on (`data/criteo_uplift_ctrl100_treat20_seed10
 
 ## Setup
 
-Requires Python 3.11 or 3.13 (the final MS4 run used 3.13).
+Requires Python 3.11 or 3.13 (the final MS4 run used 3.11).
 
 ```bash
 uv venv .venv --python 3.11

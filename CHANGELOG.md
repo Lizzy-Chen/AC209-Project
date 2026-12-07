@@ -13,7 +13,8 @@ Template:
 ---
 ## 2026-12-07 — Hermosa
 - **cs1090a_ms4_main_group27.ipynb (text only, no code or outputs changed):** Setup cell now lists the cache files submitted with the notebook, says that a missing cache file triggers retraining (~1 hour), and gives the Python versions (3.11 or 3.13; final run 3.13). Visits gain corrected from "about 25%" to 27–29% (OOF 60.7 vs. 47.7, test 58.5 vs. 45.2) in the header, Section 8 and the summary. 7.2 notes it uses 100 bootstrap resamples.
-- **requirements.txt:** pinned `scipy==1.17.1`; noted Python 3.11 or 3.13. Checked that the pinned set installs on both.
+- **requirements.txt:** pinned `scipy==1.17.1`; noted Python 3.11 or 3.13.
+- **Final run:** Restart and Run All from an empty cache rebuilt all seven cache files in `data/cache/` (~370 MB) and the figures in `data/figures_ms4/`. Every number matches the earlier run, so no text changed. Setup cell, README and requirements now say the final run used Python 3.11. Checked that the pinned set installs on both.
 - **README.md:** MS4 run instructions (main notebook, `ms4_utils.py`, `data/cache/`, run times), MS4 main finding, MS4 files in the structure, milestone table.
 
 ## 2026-12-06 — Shu
