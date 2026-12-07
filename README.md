@@ -5,9 +5,21 @@ experiments to ask whether the customers most likely to convert are also the cus
 influences, and whether targeting by estimated uplift produces more incremental conversions than targeting by
 conversion propensity under a fixed budget.
 
-**Main finding so far (MS3 baseline):** ads raise conversion by about the same proportion (~40%) for every type of
-user, so the users most likely to convert are also the ones ads help most in absolute terms. With logistic-regression
-T-learners, uplift targeting shows no detectable difference from propensity targeting.
+**Main finding (MS4 final models, test set):** ads raise conversion by a similar proportion (~40%) for every type of
+user, so the users most likely to convert are also the ones ads help most in absolute terms. For conversions, targeting
+by predicted uplift (best learner: S-learner) shows no detectable difference from targeting by propensity (8.5 vs. 8.3
+incremental conversions per 1,000 users at a 10% budget, 8× random). For visits, which are 16× more frequent, uplift
+models beat propensity by about 27–29% at a 10% budget.
+
+## Running the final notebook (MS4)
+
+Open **`cs1090a_ms4_main_group27.ipynb`** and run all cells. It imports its helper functions from `ms4_utils.py`.
+- **Saved results:** training every model takes about an hour, so the predictions are cached in `data/cache/`
+  (submitted with the notebook; `data/` is git-ignored). With the cache, the notebook runs in about 10 minutes.
+  Set `RECOMPUTE = True` in the first code cell, or delete a cache file, to retrain from the code in `ms4_utils.py`.
+- **Data:** if `data/criteo_uplift_ctrl100_treat20_seed109.parquet` is missing, the notebook downloads the raw file
+  from Hugging Face and rebuilds the same sample.
+- No GPU is needed.
 
 ## Data
 
@@ -25,7 +37,7 @@ The modeling sample used from MS3 on (`data/criteo_uplift_ctrl100_treat20_seed10
 
 ## Setup
 
-Requires Python 3.11.
+Requires Python 3.11 or 3.13 (the final MS4 run used 3.13).
 
 ```bash
 uv venv .venv --python 3.11
@@ -48,6 +60,8 @@ In VS Code or Jupyter, select the `ac209a-project` kernel.
 .
 ├── E2_MS2_data_wrangling.ipynb   # MS2: download, validation, cleaning, sampling
 ├── E2_MS3_eda_baseline.ipynb     # MS3: EDA, T-learner baseline, results on validation, modeling pipeline
+├── cs1090a_ms4_main_group27.ipynb  # MS4 main notebook: final models, test evaluation, robustness
+├── ms4_utils.py                  # MS4 helpers: data loading, uplift learners, cross-fitting, IPW evaluation
 ├── requirements.txt              # pinned Python dependencies
 ├── CHANGELOG.md                  # log of changes; add an entry for every change
 ├── reference/                    # papers we cite (Diemert et al., 2021)
@@ -56,7 +70,9 @@ In VS Code or Jupyter, select the `ac209a-project` kernel.
     ├── criteo-research-uplift-v2.1.csv.gz             # raw data (downloaded by the MS2 notebook)
     ├── criteo_uplift_ctrl100_treat20_seed109.parquet  # modeling sample (committed)
     ├── figures/                                       # MS2 figures
-    └── figures_ms3/                                   # MS3 figures
+    ├── figures_ms3/                                   # MS3 figures
+    ├── figures_ms4/                                   # MS4 figures
+    └── cache/                                         # MS4 saved predictions (submitted with the notebook)
 ```
 
 ## Contributing
@@ -71,5 +87,5 @@ notebook at the same time; if `git pull` reports a notebook conflict, do not res
 |---|---|---|
 | MS1 | Project proposal | Done |
 | MS2 | Data wrangling notebook, revised proposal, slides | Done |
-| MS3 | EDA and baseline notebook, slides | Presented; notebook and slides to submit |
-| MS4 | Final report (PDF), 6-minute video, main notebook | Due Dec 10, 9:59pm ET |
+| MS3 | EDA and baseline notebook, slides | Done |
+| MS4 | Final report (PDF), 6-minute video, main notebook | In progress; due Dec 10, 9:59pm ET |

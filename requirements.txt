@@ -1,9 +1,9 @@
-# Python 3.11 — create env with:
+# Python 3.11 or 3.13 (final MS4 run: 3.13) — create env with:
 #   uv venv .venv --python 3.11 && source .venv/bin/activate && uv pip install -r requirements.txt
 # (or: python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt)
 numpy==2.4.6
 pandas==3.1.1
-scipy
+scipy==1.17.1
 matplotlib==3.11.2
 scikit-learn==1.9.1
 pyarrow==26.0.1
