@@ -11,6 +11,11 @@ Template:
 ```
 
 ---
+## 2026-12-08 — Stella
+- **cs1090a_ms4_main_group27.ipynb, 5.1:** added IPW weight diagnostics, effective sample sizes, and a before/after feature-balance table and plot. Maximum absolute SMD across checked features decreases from 0.0362 to 0.0012; ESS retains 99.41% of control and 99.99% of treatment users.
+- **6.1 and 7.2:** softened the overfitting conclusion and clarified that within-decile relative-lift comparisons are exploratory because baseline propensity may still differ between groups.
+- **Validation:** completed a local run with `RECOMPUTE = True` to retrain all models and regenerate outputs, including the IPW diagnostics. Reset `RECOMPUTE = False` afterward to reuse the local cache.
+
 ## 2026-12-07 — Hermosa
 - **cs1090a_ms4_main_group27.ipynb (text only, no code or outputs changed):** Setup cell now lists the cache files submitted with the notebook, says that a missing cache file triggers retraining (~1 hour), and gives the Python versions (3.11 or 3.13; final run 3.13). Visits gain corrected from "about 25%" to 27–29% (OOF 60.7 vs. 47.7, test 58.5 vs. 45.2) in the header, Section 8 and the summary. 7.2 notes it uses 100 bootstrap resamples.
 - **requirements.txt:** pinned `scipy==1.17.1`; noted Python 3.11 or 3.13.
