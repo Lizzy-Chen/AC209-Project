@@ -11,6 +11,10 @@ Template:
 ```
 
 ---
+## 2026-12-06 — Shu
+- **cs1090a_ms4_main_group27.ipynb + ms4_utils.py (new, MS4 stage one):** final modeling notebook. 5-fold cross-fitting on the train rows, IPW evaluation with a boosted assignment model, boosted propensity model, uplift learners (T-learner logistic/boosting, S-, X-, DR-learner, causal forest via EconML), model selection on OOF AUUC, one-time test evaluation (Q1–Q3), feature importance, relative-lift test, and visits as a robustness outcome. Trained predictions are cached in `data/cache/` (`RECOMPUTE = False` loads them).
+- **requirements.txt:** added `econml==0.17.1` and `scipy` for MS4.
+
 ## 2026-12-05 — Shu
 - **E2_MS3_eda_baseline.ipynb, 5.7:** added where the baseline does well, where it does poorly, and what changes next (MS3 Results requirement). 5.2: clarified that the comparison uses the same validation users.
 
