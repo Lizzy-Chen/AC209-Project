@@ -16,7 +16,7 @@ Template:
 - **Header, 7.2 result, Summary:** reworded "similar relative lift (~40%) for every user" to "across coarse user groups, on average", and 7.2's "real uplift beyond propensity" to an exploratory finding (five learners compared; baseline propensity can still differ between halves), matching the 7.2 intro.
 - **6.1:** added a paired CI for S-learner vs. MS3 baseline (AUUC −2.0 to 7.8; top 10% −0.20 to +0.96 per 1,000), which the text called "not significant" without showing it. Stated the Q2 result as a bound: at a 10% budget uplift targeting is at most ~9% better and at most ~3% worse than propensity. The bound also appears in the Summary.
 - **5.3:** X-learner "slightly worse" → "borderline worse" (CI upper bound 0.0).
-- **Final run:** Restart and Run All with `RECOMPUTE = False` (cache) so the saved notebook comes from one clean run (the setup cell had no execution count, and the cross-fitting cells still showed fold output from the retraining run). Every other output matches the previous run.
+- **Final run:** Restart and Run All with `RECOMPUTE = False` (cache) so the saved notebook comes from one clean run (the setup cell had no execution count, and the cross-fitting cells still showed fold output from the retraining run).
 
 ## 2026-12-08 — Stella
 - **cs1090a_ms4_main_group27.ipynb, 5.1:** added IPW weight diagnostics, effective sample sizes, and a before/after feature-balance table and plot. Maximum absolute SMD across checked features decreases from 0.0362 to 0.0012; ESS retains 99.41% of control and 99.99% of treatment users.
