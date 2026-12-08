@@ -1,4 +1,4 @@
-# Are We Targeting the Wrong Customers? Propensity vs. Incrementality in Marketing
+# Are We Targeting the Wrong Customers? Propensity versus Uplift Targeting in Online Advertising
 
 AC209A final project, Group 27 (Lizzy Chen, Shu Chen, Hermosa Huang, Stella Liang). We use randomized advertising
 experiments to ask whether the customers most likely to convert are also the customers that advertising most
