@@ -11,6 +11,13 @@ Template:
 ```
 
 ---
+## 2026-12-08 — Lizzy
+- **Cache on Hugging Face:** uploaded the seven `data/cache/` files from the final run (~370 MB, too large for the 50 MB Canvas zip) to the public dataset [LizzyChen/ac209a-group27-cache](https://huggingface.co/datasets/LizzyChen/ac209a-group27-cache). Checked that the files match the saved notebook output (shapes and summary statistics).
+- **ms4_utils.py:** new `download_cache()` downloads any missing cache file; if a download fails, the notebook retrains as before.
+- **cs1090a_ms4_main_group27.ipynb, Setup:** the setup cell calls `U.download_cache(CACHE_DIR)` when `RECOMPUTE = False`; the text now says where the cache comes from instead of "submitted with this notebook". No results changed.
+- **README.md:** same cache note; main finding reworded to "across coarse user groups, ~40% on average" to match the notebook.
+- **Check:** moved `data/cache/` aside and ran the notebook end to end: all seven files downloaded (identical checksums), no errors, and every table and printed number matches the saved notebook.
+
 ## 2026-12-08 — Hermosa
 - **cs1090a_ms4_main_group27.ipynb, 5.1:** merged the IPW diagnostics into one cell under a proper heading: one weights/ESS table plus a printed max |SMD| line (0.036 → 0.001). Dropped the 16-row SMD table and bar plot (every bar far below 0.1, so they added little) and stopped the cell overwriting the global `t`. Same numbers as before.
 - **Header, 7.2 result, Summary:** reworded "similar relative lift (~40%) for every user" to "across coarse user groups, on average", and 7.2's "real uplift beyond propensity" to an exploratory finding (five learners compared; baseline propensity can still differ between halves), matching the 7.2 intro.

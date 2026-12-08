@@ -15,3 +15,6 @@ venv/
 
 # Slide sources (the live deck is in Google Slides; commit a PDF export instead)
 *.pptx
+
+# Overleaf report (separate git repo, synced with Overleaf)
+docs/ms4_report/

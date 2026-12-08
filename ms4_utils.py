@@ -61,6 +61,28 @@ def load_sample(data_dir, seed=SEED, treat_frac=TREAT_FRAC):
     return df
 
 
+CACHE_REPO = 'LizzyChen/ac209a-group27-cache'   # Hugging Face dataset with the saved model outputs
+CACHE_FILES = ['conversion_5fold_oof.parquet', 'conversion_5fold_test.parquet', 'conversion_5fold_cf_importance.json',
+               'visit_5fold_oof.parquet', 'visit_5fold_test.parquet', 'hgb_tuning.csv',
+               'grouped_permutation_importance.csv']
+
+
+def download_cache(cache_dir, repo_id=CACHE_REPO):
+    """Download any missing saved model outputs (~370 MB) from Hugging Face into `cache_dir`.
+
+    If a download fails, the file stays missing and the notebook retrains the models that produce it (~1 hour)."""
+    from huggingface_hub import hf_hub_download
+    os.makedirs(cache_dir, exist_ok=True)
+    for name in CACHE_FILES:
+        if os.path.exists(os.path.join(cache_dir, name)):
+            continue
+        try:
+            hf_hub_download(repo_id=repo_id, filename=name, repo_type='dataset', local_dir=cache_dir)
+            print(f'downloaded {name}')
+        except Exception as err:
+            print(f'could not download {name} ({type(err).__name__}); it will be recomputed')
+
+
 def add_frequency_features(train, others=()):
     """Add '<feature>_freq' = number of training users at that level, for every categorical feature.
 
