@@ -11,6 +11,9 @@ Template:
 ```
 
 ---
+## 2026-12-08 — Shu
+- **make_report_figures.py (new):** makes the report figures from the cached predictions. Setup in the notebook now says how to run it.
+  
 ## 2026-12-08 — Lizzy
 - **Cache on Hugging Face:** uploaded the seven `data/cache/` files from the final run (~370 MB, too large for the 50 MB Canvas zip) to the public dataset [LizzyChen/ac209a-group27-cache](https://huggingface.co/datasets/LizzyChen/ac209a-group27-cache). Checked that the files match the saved notebook output (shapes and summary statistics).
 - **ms4_utils.py:** new `download_cache()` downloads any missing cache file; if a download fails, the notebook retrains as before.
